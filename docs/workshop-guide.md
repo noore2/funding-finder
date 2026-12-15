@@ -4,7 +4,7 @@ Operational notes from the workshop starter, adapted for Funding Finder: local m
 
 ## Run and change Funding Finder
 
-Describe a nonprofit or a startup, get matched funders from the bundled
+Describe a nonprofit, get matched funders from the bundled
 dataset, inspect the requests that produced the answer, and approve a saved
 shortlist entry. Start with the free scripted preview.
 
