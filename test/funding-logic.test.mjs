@@ -126,7 +126,7 @@ test("search excludes ineligible funders and explains why", () => {
 test("search filters by deadline window, amount and id", () => {
   const funders = loadFunders();
   const soon = searchFunders(
-    { lane: "startup", count: 12, keywords: [], region: "", openWithinDays: 120 },
+    { lane: "nonprofit", count: 12, keywords: [], region: "", openWithinDays: 120 },
     funders,
     { today: TODAY },
   );
@@ -138,12 +138,12 @@ test("search filters by deadline window, amount and id", () => {
     );
   }
   const big = searchFunders(
-    { lane: "startup", count: 12, keywords: [], region: "", minAmount: 200000 },
+    { lane: "nonprofit", count: 12, keywords: [], region: "", minAmount: 50000 },
     funders,
     { today: TODAY },
   );
-  assert.ok(big.records.every((record) => record.amountMax == null || record.amountMax >= 200000));
-  assert.ok(!big.records.some((record) => record.id === "fund-su-z-fellows"));
+  assert.ok(big.records.every((record) => record.amountMax == null || record.amountMax >= 50000));
+  assert.ok(!big.records.some((record) => record.id === "fund-np-walmart-spark-good"));
   const byId = searchFunders(
     { lane: "nonprofit", count: 2, keywords: [], region: "", ids: ["fund-np-pinkerton", "nope"] },
     funders,
@@ -178,7 +178,6 @@ test("every bundled funder carries structured, consistent data", () => {
     assert.ok(Array.isArray(record.deadlines), record.id);
     for (const date of record.deadlines)
       assert.ok(Number.isFinite(Date.parse(date)), `${record.id}: ${date}`);
-    if (record.lane === "startup")
-      assert.ok(record.dilutive === true || record.dilutive === false, `${record.id} must say whether it is dilutive`);
+    assert.equal(record.lane, "nonprofit", `${record.id}: Funding Finder covers nonprofits only`);
   }
 });

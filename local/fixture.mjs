@@ -85,41 +85,35 @@ export function scriptedProfile(text) {
   else if (/fiscal(ly)? sponsor/.test(lower)) profile.orgType = "fiscally-sponsored";
   else if (/\b(teacher|educator|postdoc|researcher|phd student)\b/.test(lower)) profile.orgType = "individual";
   else if (/\b(startup|company|llc|inc)\b/.test(lower)) profile.orgType = "for-profit";
-  const age = lower.match(/\b(?:i'?m|i am)\s+(?:an?\s+)?(\d{2})[- ]year[- ]old/);
-  if (age) profile.founderAge = Number(age[1]);
   const years = lower.match(/\b(\d{1,3})[- ]years?[- ](?:old|running|operating|in operation)/);
-  if (years && !age) profile.yearsOperating = Number(years[1]);
+  if (years) profile.yearsOperating = Number(years[1]);
   else if (/\b(just started|this year|brand new|newly formed)\b/.test(lower)) profile.yearsOperating = 0;
   const budget = dollars(
     lower.match(/\$\s?([\d,.]+)\s*(k|m|million)?\s*(?:annual\s+|yearly\s+)?budget/) ??
       lower.match(/budget (?:of |about |around |is )?\$\s?([\d,.]+)\s*(k|m|million)?/),
   );
   if (budget) profile.annualBudget = budget;
-  if (/\bprototype\b/.test(lower)) profile.stage = "prototype";
-  else if (/\brevenue\b/.test(lower)) profile.stage = "revenue";
-  else if (/\b(just an idea|an idea|idea stage)\b/.test(lower)) profile.stage = "idea";
   if (/\bnyu\b/.test(lower)) profile.affiliation = "NYU";
   if (/\bnca\b|accredited children'?s advocacy/.test(lower)) profile.affiliation = "NCA member";
   return profile;
 }
 
 /**
- * The lane a model would pick from the visitor's own words. Clear startup or
- * nonprofit wording wins over the page's lane setting; with neither (or both),
- * the setting decides.
+ * Funding Finder covers nonprofits only. A request worded clearly as a startup
+ * or company (and not as a nonprofit) gets a one-line scope answer instead of
+ * a search, the way the system prompt tells a real model to answer.
  */
 const STARTUP_WORDS =
   /\b(start-?ups?|company|companies|co-?founders?|founders?|founding|llc|inc|seed|pre-?seed|series [ab]|venture|vcs?|investors?|angel|accelerators?|sbir|sttr|biotech|medtech|healthtech|fintech|saas|for-profit)\b/;
 const NONPROFIT_WORDS =
   /\b(non-?profits?|not-for-profit|501\s*\(?c\)?\s*\(?3\)?|charity|charities|charitable|fiscal(ly)? sponsor(ed)?|ngos?)\b/;
-export function scriptedLane(text, fallback = "nonprofit") {
+export function isOutOfScope(text) {
   const lower = text.toLowerCase();
-  const startup = STARTUP_WORDS.test(lower);
-  const nonprofit = NONPROFIT_WORDS.test(lower);
-  if (startup && !nonprofit) return "startup";
-  if (nonprofit && !startup) return "nonprofit";
-  return fallback;
+  return STARTUP_WORDS.test(lower) && !NONPROFIT_WORDS.test(lower);
 }
+
+export const OUT_OF_SCOPE_ANSWER =
+  "Funding Finder only covers funding for nonprofit organizations, so I can't recommend startup or company funders. If you run a nonprofit (or a program with a fiscal sponsor), tell me what it does and where, and I'll search.";
 
 /** A request with nothing to search on gets one question back, as the skill says. */
 export function needsClarifying(text) {
@@ -143,7 +137,7 @@ export function noMatchAnswer(args, observation = {}) {
     ruledOut
       ? `${ruledOut} were ruled out by what you told me (open the Details to see why).`
       : "",
-    "The list is small and still growing, so this is a gap in coverage, not a sign that no funding exists. Try broader words, or switch lanes if that was wrong.",
+    "The list is small and still growing, so this is a gap in coverage, not a sign that no funding exists. Try broader words or a wider region.",
   ]
     .filter(Boolean)
     .join(" ");
@@ -233,15 +227,17 @@ export function fixtureCompletion(payload) {
 
   const userText = user?.content ?? "";
   const letterFor = userText.match(/funder id (fund-[a-z0-9-]+)/)?.[1];
+  if (last.role === "user" && !letterFor && isOutOfScope(userText))
+    return textFrame(OUT_OF_SCOPE_ANSWER);
   if (last.role === "user" && !letterFor && needsClarifying(userText))
     return textFrame(
-      "Happy to help. Is this for a nonprofit or a startup, and what is the money for? It also helps to know where you are (for example NJ or NYC), how long you've been operating, and your annual budget or stage.",
+      "Happy to help. What does your nonprofit do, and what is the money for? It also helps to know where you are (for example NJ or NYC), how long you've been operating, and your annual budget.",
     );
   if (last.role === "user")
     return toolFrame("read_skill", { name: "funding-lanes" });
   if (previousCall?.function.name === "read_skill" && letterFor)
     return toolFrame("search_funders", {
-      lane: letterFor.startsWith("fund-su-") ? "startup" : "nonprofit",
+      lane: "nonprofit",
       count: 1,
       keywords: [],
       region: "",
@@ -251,7 +247,7 @@ export function fixtureCompletion(payload) {
     return textFrame(scriptedLetter(records[0]));
   if (previousCall?.function.name === "read_skill")
     return toolFrame("search_funders", {
-      lane: scriptedLane(user?.content ?? "", context.requestedListing?.lane ?? "nonprofit"),
+      lane: "nonprofit",
       count: context.requestedListing?.count ?? 3,
       ...scriptedSearchTerms(user?.content ?? ""),
     });

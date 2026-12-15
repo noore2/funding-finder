@@ -14,7 +14,6 @@ const COLUMNS = [
   ["Next deadline", (r, t) => t.nextDeadline ?? ""],
   ["Deadline details", (r) => r.deadline],
   ["Effort", (r) => r.effort],
-  ["Takes equity", (r) => (r.dilutive === true ? "yes" : r.dilutive === false ? "no" : "")],
   ["Eligibility", (r) => r.eligibility],
   ["Source", (r) => r.canonicalUrl],
   ["Checked on", (r) => r.retrievedAt],

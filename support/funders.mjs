@@ -18,7 +18,6 @@ import { observeMcp } from "../agent/workshop.mjs";
 import { requireFunderRecord } from "./user-preferences.mjs";
 import {
   ORG_TYPES,
-  STAGES,
   checkEligibility,
   funderTiming,
   keywordMatches,
@@ -30,9 +29,9 @@ import {
 export const funderTool = {
   name: "search_funders",
   description: [
-    "Search the curated funder dataset for one lane (nonprofit or startup).",
+    "Search the curated dataset of funders for nonprofit organizations. Use lane \"nonprofit\".",
     "Keywords match whole words and common synonyms (\"after-school\" also finds \"out-of-school time\"). Use keywords [] for no keyword filter and region \"\" for any region; a state name, a code like NJ, or NYC all work, and national funders always count.",
-    "Pass profile with whatever the visitor told you (organization type, years operating, annual budget, stage, affiliation, founder age): funders whose published rules exclude them are removed and listed under excluded with the reason, and unanswered rules come back as eligibility \"unclear\" so you can ask.",
+    "Pass profile with whatever the visitor told you (organization type, years operating, annual budget, affiliation): funders whose published rules exclude them are removed and listed under excluded with the reason, and unanswered rules come back as eligibility \"unclear\" so you can ask.",
     "openWithinDays keeps only funders with a deadline in that window or rolling applications. minAmount drops funders whose published maximum is lower. ids fetches specific funders by id and ignores the other filters.",
     "Each result comes with timing (computed from today's date), eligibility, and matches: the keywords it matched, or \"broad mission\" for general funders that rank after specific matches. Records with evidenceLevel \"sample\" are placeholders, not real funders.",
   ].join(" "),
@@ -40,7 +39,7 @@ export const funderTool = {
     $schema: "http://json-schema.org/draft-07/schema#",
     type: "object",
     properties: {
-      lane: { type: "string", enum: ["nonprofit", "startup"] },
+      lane: { type: "string", enum: ["nonprofit"] },
       count: { type: "integer", minimum: 1, maximum: 12 },
       keywords: {
         type: "array",
@@ -55,9 +54,7 @@ export const funderTool = {
           orgType: { type: "string", enum: [...ORG_TYPES] },
           yearsOperating: { type: "number", minimum: 0, maximum: 200 },
           annualBudget: { type: "integer", minimum: 0 },
-          stage: { type: "string", enum: [...STAGES] },
           affiliation: { type: "string", maxLength: 40 },
-          founderAge: { type: "integer", minimum: 10, maximum: 120 },
         },
       },
       openWithinDays: { type: "integer", minimum: 1, maximum: 366 },

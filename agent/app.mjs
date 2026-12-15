@@ -33,7 +33,8 @@ import { todayIso } from "../support/funding-logic.mjs";
 // The horoscope: standing guidance supplied by the application.
 export const SYSTEM_PROMPT_FOR_FUNDING_AGENT = [
   "Help the visitor find funders worth contacting. Be concise.",
-  "First decide the lane: nonprofit or startup. If the lane, the need, or the stage is unclear, ask one short question before searching.",
+  "Funding Finder covers funding for nonprofit organizations only. If the request is for a startup, a for-profit company or an individual, say in one sentence that it only covers nonprofits, and do not search.",
+  "If the need is unclear, ask one short question before searching.",
   "Funder evidence is a curated dataset, not a live search. Say when coverage is limited or a record's verification date is old.",
   "Records with evidenceLevel \"sample\" are placeholders, not real funders. Say so plainly when you show them.",
   "Today's date is in the application context. Each search result carries computed timing (upcoming, rolling, passed, by invitation) and eligibility (eligible, unclear, ineligible) for the visitor's profile; use them instead of guessing.",
@@ -1705,7 +1706,7 @@ export function createBudget(visit, review, changed = () => {}) {
 const briefingOptionsSchema = strictObjectSchema(
   {
     control: { enum: ["agent", "fixed"] },
-    lane: { enum: ["nonprofit", "startup"] },
+    lane: { enum: ["nonprofit"] },
     count: {
       type: "integer",
       minimum: 1,

@@ -761,12 +761,10 @@ function renderCards() {
       const timing = funderTiming(card);
       const badge = node("span", `deadline-badge status-${timing.status}`, timing.label);
       badge.title = card.deadline;
-      const dilution =
-        card.dilutive === true ? " · takes equity" : card.dilutive === false && card.lane === "startup" ? " · no equity" : "";
       const meta = node(
         "span",
         "source-meta",
-        `${card.lane} · ${card.awardRange} · effort: ${card.effort}${dilution} · ${card.evidenceLevel === "sample" ? "SAMPLE record" : "checked"} ${card.retrievedAt}`,
+        `${card.lane} · ${card.awardRange} · effort: ${card.effort} · ${card.evidenceLevel === "sample" ? "SAMPLE record" : "checked"} ${card.retrievedAt}`,
       );
       content.append(heading, badge, meta);
       if (card.note) content.append(node("p", "", card.note));

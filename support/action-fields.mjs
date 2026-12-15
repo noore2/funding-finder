@@ -37,8 +37,8 @@ export const ACTION_FIELDS = Object.freeze({
   },
   "data.options.lane": {
     id: "lane",
-    message: "Choose the nonprofit or startup lane.",
-    valid: choice(["nonprofit", "startup"]),
+    message: "Funding Finder covers the nonprofit lane only.",
+    valid: choice(["nonprofit"]),
   },
   "data.options.count": {
     id: "count",

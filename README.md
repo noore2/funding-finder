@@ -1,6 +1,6 @@
 # Funding Finder
 
-An AI agent that matches a nonprofit or a startup to real funders, checks
+An AI agent that matches nonprofit organizations to real funders, checks
 eligibility and deadlines, and cites a source for every claim.
 
 **Live demo:** [funding-finder-r2ql.onrender.com](https://funding-finder-r2ql.onrender.com) (free demo mode, no AI cost; the first visit after a quiet spell takes about a minute to wake up. See [Deploy](#deploy)).
@@ -9,8 +9,7 @@ eligibility and deadlines, and cites a source for every claim.
 
 You describe what you are funding, for example *"We're a 3-year-old 501(c)(3)
 running an after-school tutoring program in New Jersey with a $200,000
-budget"*. The agent picks a lane (nonprofit or startup) and searches a
-hand-checked list of 33 funders. It drops the ones you are not eligible for and
+budget"*. The agent searches a hand-checked list of 19 nonprofit funders. It drops the ones you are not eligible for and
 says why, then recommends the best matches with deadlines worked out from
 today's date. You can save funders to a shortlist (after approving the change),
 export it as a spreadsheet or calendar file, or have the agent draft a letter
@@ -23,10 +22,10 @@ Every model request, tool call and protocol message appears in the
 
 | Capability | How |
 |---|---|
-| Lane routing | The agent decides between nonprofit and startup funding, and asks one question when the request is too vague. |
+| Clear scope | Funding Finder covers nonprofits only. A startup or company request gets a one-line answer saying so instead of a search, and a request too vague to search gets one question. |
 | Eligibility filtering | Funders whose published rules exclude you are removed, with the reason. For example, Hearst requires $2M in audited expenses and the NEA requires 5 years of programming. Rules your profile doesn't answer come back as "unclear" so the agent can ask. |
 | Deadline awareness | Deadlines are stored as dates plus a cycle, and the status is computed: "closes 2027-01-13 (55 days)", "rolling", or "passed; usually recurs". You can ask for only what's open in the next N days. |
-| Synonym search | "after-school" also finds "out-of-school time"; "ai" matches whole words only. Broad funders (community foundations, general accelerators) rank after specific matches instead of disappearing. |
+| Synonym search | "after-school" also finds "out-of-school time"; "ai" matches whole words only. Broad funders (community foundations, general corporate programs) rank after specific matches instead of disappearing. |
 | Grounded answers | The agent can only recommend funders a search actually returned. This is enforced in code, not just requested in the prompt. |
 | Approved writes | Saving to the shortlist or remembering a profile shows you the exact change first. Nothing is written without approval. |
 | Exports | Shortlist as CSV, or upcoming deadlines as an `.ics` calendar with a reminder a week before each one. |
@@ -43,7 +42,7 @@ flowchart LR
   TOOLS --> SKILL[read_skill<br/>skills/funding-lanes.md]
   TOOLS -->|MCP, in memory| MCP[Funder MCP server<br/>support/funders.mjs]
   MCP --> LOGIC[Eligibility, timing,<br/>synonyms<br/>support/funding-logic.mjs]
-  MCP --> DATA[(33 curated funders<br/>support/funders.json)]
+  MCP --> DATA[(19 curated nonprofit funders<br/>support/funders.json)]
   TOOLS --> PROPOSE[propose_matches<br/>observed IDs only]
   TOOLS -->|approval required| MEM[(Shortlist + profile<br/>per visitor)]
   APP --> LOG[Execution log<br/>every request and tool call]
@@ -52,9 +51,9 @@ flowchart LR
 
 One request, end to end:
 
-1. The app adds context (today's date, your lane and count, your saved profile) and starts a briefing with a request budget.
+1. The app adds context (today's date, the result count, your saved profile) and starts a briefing with a request budget.
 2. The model loads the `funding-lanes` skill, then calls `search_funders` with keywords, region and a `profile` built from what you said.
-3. The MCP server filters by lane, region, eligibility, deadline window and minimum amount, then ranks by keyword fit. It returns each record with computed `timing`, `eligibility` and `matches`, plus what it excluded and why.
+3. The MCP server filters by region, eligibility, deadline window and minimum amount, then ranks by keyword fit. It returns each record with computed `timing`, `eligibility` and `matches`, plus what it excluded and why.
 4. The model calls `propose_matches` with up to three funder IDs and a note for each. The app rejects any ID that a search didn't return.
 5. The model writes the final answer. An optional reviewer pass checks the draft for unsupported claims.
 
@@ -71,14 +70,14 @@ One request, end to end:
 
 ## Evaluation
 
-`test/eval-cases.json` holds 18 hand-labelled cases: the funders a good answer
-should include, the funders the visitor is ineligible for, and one deliberately
-vague request.
+`test/eval-cases.json` holds 14 hand-labelled cases: the funders a good answer
+should include, the funders the visitor is ineligible for, one deliberately
+vague request, and two startup requests that should be declined as out of scope.
 
 | Eval | What it measures | Result |
 |---|---|---|
-| `npm run eval:retrieval` | Search layer, using a reference search for each case | 16/16 labelled cases hit; 100% recall; 0 of 17 cases returned an ineligible or forbidden funder |
-| `npm run eval:fixture` | Whole agent with the scripted model that powers the free public demo | 16/16 hit; 0 violations; 18/18 grounded; asked to clarify 1/1 |
+| `npm run eval:retrieval` | Search layer, using a reference search for each case | 10/10 labelled cases hit; 100% recall; 0 of 11 cases returned an ineligible or forbidden funder |
+| `npm run eval:fixture` | Whole agent with the scripted model that powers the free public demo | 10/10 hit; 0 violations; 14/14 grounded; asked to clarify 1/1; declined out-of-scope requests 2/2 |
 | `npm run eval:live` | Whole agent with a real model (needs `OPENROUTER_API_KEY` and `OPENROUTER_MODEL`) | run it with your key; reports go to `.local/evals/` |
 
 The retrieval eval found a real bug during development. A Brooklyn food pantry
@@ -94,8 +93,7 @@ checked. The fields are:
 
 - `amountMin` / `amountMax`, which are `null` when the funder doesn't publish an amount;
 - `deadlines` and `cycle`;
-- `requirements` (organization type, years operating, budget, stage, affiliation, founder age);
-- `dilutive`, for startup money.
+- `requirements` (organization type, years operating, budget, affiliation).
 
 ```sh
 npm run check:funders   # deadline status of every funder + records due for a re-check
@@ -111,7 +109,7 @@ Use Node.js 22.19 or newer.
 ```sh
 npm ci
 npm run dev:fixture      # free scripted preview, no keys needed
-npm test                 # 77 tests: unit, integration, retrieval eval, public server
+npm test                 # 81 tests: unit, integration, retrieval eval, public server
 npm run serve            # the public multi-visitor server (free demo mode)
 ```
 
@@ -139,7 +137,8 @@ scripted demo by default; real AI answers can be switched on with a daily reques
 
 ## Limitations
 
-- 33 funders, weighted toward New Jersey, New York and national programs. Many real funders are missing.
+- 19 nonprofit funders, weighted toward New Jersey, New York and national programs. Many real funders are missing.
+- Nonprofits only. An earlier version also covered startups; it was cut to keep the product focused (the records are in the git history).
 - Some funders don't publish amounts or exact deadlines; those fields are `null` and labelled as such.
 - Keyword matching uses a hand-written synonym list, not embeddings.
 - The live-model eval needs an API key and was not run for this release. The public demo uses a scripted model that reads the prompt with simple patterns; it is grounded in the same data and rules, but it is not a language model.

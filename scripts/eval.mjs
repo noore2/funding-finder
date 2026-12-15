@@ -16,6 +16,7 @@
  *   recall     share of `expected` funders returned or recommended
  *   violations funders from `forbidden` that were returned or recommended
  *   clarify    for vague prompts: the agent asked a question instead of searching
+ *   decline    for out-of-scope prompts: the agent said it covers nonprofits only and did not search
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
@@ -53,7 +54,7 @@ function score(item, returned) {
 }
 
 async function runRetrieval(item) {
-  if (!item.search) return { id: item.id, skipped: "no reference search (clarify case)" };
+  if (!item.search) return { id: item.id, skipped: `no reference search (${item.expectDecline ? "out-of-scope" : "clarify"} case)` };
   const result = searchFunders(item.search, funders, { today: todayIso() });
   const returned = result.records.map((record) => record.id);
   return { id: item.id, returned, excluded: result.excluded.map((e) => e.id), ...score(item, returned) };
@@ -97,6 +98,7 @@ async function runAgent(item) {
       // this; the eval re-checks it so a regression shows up as a number.
       grounded: recommended.every((id) => observed.includes(id)),
       clarify: item.expectClarify ? asked : null,
+      decline: item.expectDecline ? observed.length === 0 && /nonprofit/i.test(answer) : null,
       requests: state.requestsUsed,
       seconds: Math.round((Date.now() - started) / 100) / 10,
       answer: answer.slice(0, 1200),
@@ -120,6 +122,7 @@ for (const item of cases) {
     result.recall === null ? "" : `recall ${result.recall.toFixed(2)}`,
     result.violations.length ? `VIOLATIONS ${result.violations.join(",")}` : "no violations",
     result.clarify === null || result.clarify === undefined ? "" : result.clarify ? "asked to clarify" : "DID NOT CLARIFY",
+    result.decline === null || result.decline === undefined ? "" : result.decline ? "declined (out of scope)" : "DID NOT DECLINE",
     result.grounded === false ? "UNGROUNDED" : "",
   ].filter(Boolean);
   console.log(`${item.id.padEnd(30)} ${flags.join(" · ")}`);
@@ -128,6 +131,7 @@ for (const item of cases) {
 const scored = results.filter((r) => !r.skipped);
 const withExpected = scored.filter((r) => r.hit !== null);
 const clarifyCases = scored.filter((r) => r.clarify !== null && r.clarify !== undefined);
+const declineCases = scored.filter((r) => r.decline !== null && r.decline !== undefined);
 const summary = {
   mode,
   date: new Date().toISOString(),
@@ -143,6 +147,7 @@ const summary = {
     : {
         grounded: scored.filter((r) => r.grounded).length,
         clarified: `${clarifyCases.filter((r) => r.clarify).length}/${clarifyCases.length}`,
+        declined: `${declineCases.filter((r) => r.decline).length}/${declineCases.length}`,
         completed: scored.filter((r) => r.status === "completed").length,
       }),
 };

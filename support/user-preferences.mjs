@@ -23,7 +23,7 @@ const funderRecordSchema = {
     retrievedAt: { type: "string", maxLength: 80 },
     // "sample" marks placeholder data; "curated" means a person verified it.
     evidenceLevel: { enum: ["sample", "curated"] },
-    lane: { enum: ["nonprofit", "startup"] },
+    lane: { enum: ["nonprofit"] },
     focus: { type: "array", maxItems: 12, items: { type: "string", minLength: 1, maxLength: 40 } },
     regions: { type: "array", maxItems: 12, items: { type: "string", minLength: 1, maxLength: 40 } },
     awardRange: { type: "string", maxLength: 200 },

@@ -2,7 +2,7 @@
   "schemaVersion": "workshop.app.v1",
   "slug": "funding-finder",
   "title": "Funding Finder",
-  "description": "Match a nonprofit or startup to funders, with sources.",
+  "description": "Match a nonprofit to funders, with sources.",
   "runtime": {
     "languages": [
       "node22"

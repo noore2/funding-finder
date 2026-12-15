@@ -267,7 +267,7 @@ test("the funder source answers through real MCP calls and reports losses", asyn
   // A request that matches nothing says so. Only broad-mission funders come
   // back, each labelled as a broad match rather than a keyword match.
   const none = await source.searchFunders({
-    lane: "startup", count: 12, keywords: ["zzzz-no-match"], region: "",
+    lane: "nonprofit", count: 12, keywords: ["zzzz-no-match"], region: "",
   });
   for (const record of none.structuredContent.records) {
     assert.ok(record.focus.includes("broad-mission"), record.id);
@@ -281,15 +281,19 @@ test("the funder source answers through real MCP calls and reports losses", asyn
   await assert.rejects(() => source.searchFunders({
     lane: "government", count: 2, keywords: [], region: "",
   }));
+  // The startup lane was retired: Funding Finder covers nonprofits only.
+  await assert.rejects(() => source.searchFunders({
+    lane: "startup", count: 2, keywords: [], region: "",
+  }));
 });
 
 test("funder search filters by lane, region and keywords", () => {
   const funders = loadFunders();
-  const startup = searchFunders(
-    { lane: "startup", count: 12, keywords: [], region: "" }, funders,
+  const all = searchFunders(
+    { lane: "nonprofit", count: 12, keywords: [], region: "" }, funders,
   );
-  assert.ok(startup.records.length > 0);
-  assert.ok(startup.records.every((record) => record.lane === "startup"));
+  assert.ok(all.records.length > 0);
+  assert.ok(all.records.every((record) => record.lane === "nonprofit"));
   const regional = searchFunders(
     { lane: "nonprofit", count: 12, keywords: [], region: "NY" }, funders,
   );
@@ -297,17 +301,17 @@ test("funder search filters by lane, region and keywords", () => {
     record.regions.some((region) => ["ny", "us"].includes(region.toLowerCase())),
   ));
   const none = searchFunders(
-    { lane: "startup", count: 5, keywords: ["zzzz-no-match"], region: "" }, funders,
+    { lane: "nonprofit", count: 5, keywords: ["zzzz-no-match"], region: "" }, funders,
   );
   assert.ok(none.records.every((record) => record.focus.includes("broad-mission")));
   assert.ok(none.losses.some((loss) => /No funders matched/.test(loss.reason)));
   // A specific match always outranks a broad one.
   const specific = searchFunders(
-    { lane: "startup", count: 12, keywords: ["biotech"], region: "" }, funders,
+    { lane: "nonprofit", count: 12, keywords: ["literacy"], region: "" }, funders,
   );
   const firstBroad = specific.records.findIndex((r) => r.focus.includes("broad-mission"));
   assert.ok(firstBroad >= 1);
-  assert.ok(specific.records.slice(0, firstBroad).some((r) => r.id === "fund-su-nih-sbir"));
+  assert.ok(specific.records.slice(0, firstBroad).some((r) => r.id === "fund-np-dollar-general-literacy"));
 });
 
 test("every value the page can send passes the page's own preflight rules", () => {
@@ -384,8 +388,8 @@ test("the packaged HTTP UI is ready locally and exposes only declared source", a
 
 test("every bundled funder is curated, cited and dated", () => {
   const funders = loadFunders();
-  assert.ok(funders.some((f) => f.lane === "nonprofit"));
-  assert.ok(funders.some((f) => f.lane === "startup"));
+  assert.ok(funders.length > 0);
+  assert.ok(funders.every((f) => f.lane === "nonprofit"));
   for (const funder of funders) {
     assert.equal(funder.evidenceLevel, "curated", `${funder.id} is still a placeholder`);
     assert.equal(new URL(funder.canonicalUrl).protocol, "https:", funder.id);
@@ -406,7 +410,7 @@ test("the scripted demo asks one question when a request is too vague to search"
   await app.idle;
   assert.equal(app.view.state.sources.length, 0);
   const answer = app.view.state.chat.filter((m) => m.role === "producer" && m.text).at(-1).text;
-  assert.match(answer, /nonprofit or a startup/);
+  assert.match(answer, /What does your nonprofit do/);
 });
 
 test("the scripted demo drafts a letter only from the funder's record", async (t) => {

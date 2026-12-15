@@ -88,7 +88,7 @@ test("the hosted adapter serves funder search in process and contacts only the b
   await workshop.bootstrap();
   const tool = await workshop.discover(undefined, observation);
   assert.equal(tool.name, "search_funders");
-  const result = await workshop.searchFunders(search(2, "startup"), undefined, observation);
+  const result = await workshop.searchFunders(search(2), undefined, observation);
   assert.equal(result.structuredContent.records.length, 2);
   assert.deepEqual(paths, ["/v1/bootstrap"]);
   assert.ok(entries.length > 0);
