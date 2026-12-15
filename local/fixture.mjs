@@ -103,6 +103,24 @@ export function scriptedProfile(text) {
   return profile;
 }
 
+/**
+ * The lane a model would pick from the visitor's own words. Clear startup or
+ * nonprofit wording wins over the page's lane setting; with neither (or both),
+ * the setting decides.
+ */
+const STARTUP_WORDS =
+  /\b(start-?ups?|company|companies|co-?founders?|founders?|founding|llc|inc|seed|pre-?seed|series [ab]|venture|vcs?|investors?|angel|accelerators?|sbir|sttr|biotech|medtech|healthtech|fintech|saas|for-profit)\b/;
+const NONPROFIT_WORDS =
+  /\b(non-?profits?|not-for-profit|501\s*\(?c\)?\s*\(?3\)?|charity|charities|charitable|fiscal(ly)? sponsor(ed)?|ngos?)\b/;
+export function scriptedLane(text, fallback = "nonprofit") {
+  const lower = text.toLowerCase();
+  const startup = STARTUP_WORDS.test(lower);
+  const nonprofit = NONPROFIT_WORDS.test(lower);
+  if (startup && !nonprofit) return "startup";
+  if (nonprofit && !startup) return "nonprofit";
+  return fallback;
+}
+
 /** A request with nothing to search on gets one question back, as the skill says. */
 export function needsClarifying(text) {
   const terms = scriptedSearchTerms(text);
@@ -113,6 +131,22 @@ export function needsClarifying(text) {
     !/funder id fund-/.test(text) &&
     text.trim().split(/\s+/).length < 12
   );
+}
+
+/** What the preview says when the curated list has nothing that fits. */
+export function noMatchAnswer(args, observation = {}) {
+  const topic = args.keywords?.length ? ` for ${args.keywords.join(", ")}` : "";
+  const where = args.region ? ` in ${args.region}` : "";
+  const ruledOut = observation.excluded?.length ?? 0;
+  return [
+    `Scripted preview: none of the hand-checked ${args.lane} funders fit${topic}${where} yet.`,
+    ruledOut
+      ? `${ruledOut} were ruled out by what you told me (open the Details to see why).`
+      : "",
+    "The list is small and still growing, so this is a gap in coverage, not a sign that no funding exists. Try broader words, or switch lanes if that was wrong.",
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 /** A letter of inquiry built only from the funder's record. */
@@ -162,11 +196,15 @@ export function fixtureCompletion(payload) {
     ? JSON.parse(contextMessage.content.split("\n").slice(1).join("\n"))
     : {};
   let records = context.fixedWorkflowEvidence ?? [];
+  let lastSearch;
   for (const message of payload.messages) {
     if (message.role !== "tool") continue;
     try {
       const observation = JSON.parse(message.content);
-      if (Array.isArray(observation.records)) records = observation.records;
+      if (Array.isArray(observation.records)) {
+        records = observation.records;
+        lastSearch = observation;
+      }
     } catch {
       // Skill text is an observation too, but it is not a source batch.
     }
@@ -213,20 +251,13 @@ export function fixtureCompletion(payload) {
     return textFrame(scriptedLetter(records[0]));
   if (previousCall?.function.name === "read_skill")
     return toolFrame("search_funders", {
-      lane: context.requestedListing?.lane ?? "nonprofit",
+      lane: scriptedLane(user?.content ?? "", context.requestedListing?.lane ?? "nonprofit"),
       count: context.requestedListing?.count ?? 3,
       ...scriptedSearchTerms(user?.content ?? ""),
     });
-  // A keyword search that found nothing is retried once without keywords.
-  if (
-    previousCall?.function.name === "search_funders" &&
-    records.length === 0 &&
-    JSON.parse(previousCall.function.arguments).keywords.length
-  )
-    return toolFrame("search_funders", {
-      ...JSON.parse(previousCall.function.arguments),
-      keywords: [],
-    });
+  // A search that found nothing gets an honest answer, not unrelated funders.
+  if (previousCall?.function.name === "search_funders" && records.length === 0)
+    return textFrame(noMatchAnswer(JSON.parse(previousCall.function.arguments), lastSearch));
   if (previousCall?.function.name === "search_funders")
     return toolFrame("propose_matches", {
       recommendations: records.slice(0, 3).map((record) => ({
