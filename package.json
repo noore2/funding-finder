@@ -1,0 +1,40 @@
+{
+  "name": "funding-finder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "prestart": "node scripts/check-runtime.mjs",
+    "start": "node agent/app.mjs",
+    "build": "node scripts/check-runtime.mjs",
+    "verify:sources": "node scripts/sources.mjs",
+    "predev:fixture": "node scripts/check-runtime.mjs",
+    "dev:fixture": "node scripts/local.mjs fixture",
+    "predev:local": "node scripts/check-runtime.mjs",
+    "dev:local": "node scripts/local.mjs live",
+    "predev:development": "node scripts/check-runtime.mjs",
+    "dev:development": "node scripts/local.mjs development",
+    "pretest": "node scripts/check-runtime.mjs",
+    "test": "node --test test/*.test.mjs",
+    "package:workshop": "node scripts/package.mjs",
+    "verify:package": "node scripts/verify-package.mjs",
+    "check:funders": "node scripts/check-funders.mjs",
+    "eval:retrieval": "node scripts/eval.mjs retrieval",
+    "eval:fixture": "node scripts/eval.mjs fixture",
+    "eval:live": "node scripts/eval.mjs live",
+    "serve": "node server/public.mjs",
+    "preserve": "node scripts/check-runtime.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.31.0",
+    "ajv": "8.20.0",
+    "esbuild": "0.28.2",
+    "eventsource-parser": "3.1.1",
+    "highlight.js": "11.12.0",
+    "markdown-it": "15.0.2"
+  }
+}

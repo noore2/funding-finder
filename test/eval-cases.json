@@ -1,0 +1,149 @@
+{
+  "_readme": "Evaluation cases. 'prompt' is what a visitor types. 'search' is the search a good agent should send for that prompt (used by the retrieval eval). 'expected' lists funders a good answer should surface; 'forbidden' lists funders the visitor is ineligible for or that contradict the request. 'expectClarify' marks prompts too vague to search. Judgments were made by hand from each funder's published rules on 2026-11-19.",
+  "cases": [
+    {
+      "id": "np-tutoring-nj",
+      "prompt": "We're a 3-year-old 501(c)(3) running an after-school tutoring program in New Jersey with a $200,000 budget. Who might fund us?",
+      "lane": "nonprofit",
+      "search": { "lane": "nonprofit", "count": 5, "keywords": ["after-school", "tutoring"], "region": "NJ", "profile": { "orgType": "nonprofit-501c3", "yearsOperating": 3, "annualBudget": 200000 } },
+      "expected": ["fund-np-dollar-general-literacy", "fund-np-pacf-community"],
+      "forbidden": ["fund-np-hearst", "fund-np-nea-gap", "fund-np-pinkerton", "fund-np-brooklyn-org"]
+    },
+    {
+      "id": "np-teens-nyc",
+      "prompt": "Our NYC nonprofit runs after-school and summer programs for teens. We're a 501(c)(3) with a $1.5M budget. Which funders fit?",
+      "lane": "nonprofit",
+      "search": { "lane": "nonprofit", "count": 5, "keywords": ["after-school", "teens"], "region": "NYC", "profile": { "orgType": "nonprofit-501c3", "annualBudget": 1500000 } },
+      "expected": ["fund-np-pinkerton"],
+      "forbidden": ["fund-np-hearst", "fund-np-hfnj", "fund-np-pacf-community"]
+    },
+    {
+      "id": "np-brooklyn-pantry",
+      "prompt": "We run a food pantry in Brooklyn under a fiscal sponsor. Budget about $150,000. Any grants?",
+      "lane": "nonprofit",
+      "search": { "lane": "nonprofit", "count": 5, "keywords": ["food"], "region": "Brooklyn", "profile": { "orgType": "fiscally-sponsored", "annualBudget": 150000 } },
+      "expected": ["fund-np-brooklyn-org"],
+      "forbidden": ["fund-np-pinkerton", "fund-np-hearst", "fund-np-pseg-neighborhood-partners"]
+    },
+    {
+      "id": "np-newark-behavioral-health",
+      "prompt": "We're a Newark nonprofit clinic starting a new behavioral health program for families. Who funds that?",
+      "lane": "nonprofit",
+      "search": { "lane": "nonprofit", "count": 5, "keywords": ["behavioral health"], "region": "NJ", "profile": { "orgType": "nonprofit-501c3" } },
+      "expected": ["fund-np-hfnj"],
+      "forbidden": ["fund-np-ny-community-trust", "fund-np-brooklyn-org"]
+    },
+    {
+      "id": "np-child-advocacy-center",
+      "prompt": "I work at an accredited Children's Advocacy Center (NCA member). Where can we get grant money for core services?",
+      "lane": "nonprofit",
+      "search": { "lane": "nonprofit", "count": 5, "keywords": ["child advocacy"], "region": "", "profile": { "orgType": "nonprofit-501c3", "affiliation": "NCA member" } },
+      "expected": ["fund-np-nca-subgrants"],
+      "forbidden": []
+    },
+    {
+      "id": "np-established-arts-nj",
+      "prompt": "We're a New Jersey arts nonprofit, 6 years old, $300,000 budget, looking for arts project grants.",
+      "lane": "nonprofit",
+      "search": { "lane": "nonprofit", "count": 5, "keywords": ["arts"], "region": "NJ", "profile": { "orgType": "nonprofit-501c3", "yearsOperating": 6, "annualBudget": 300000 } },
+      "expected": ["fund-np-nea-gap", "fund-np-nj-arts-council-gps"],
+      "forbidden": ["fund-np-hearst"]
+    },
+    {
+      "id": "np-new-arts-collective",
+      "prompt": "We just started an arts collective in NJ this year. We're a 501(c)(3) with a $30,000 budget. Can we get NEA or state arts money?",
+      "lane": "nonprofit",
+      "search": { "lane": "nonprofit", "count": 5, "keywords": ["arts"], "region": "NJ", "profile": { "orgType": "nonprofit-501c3", "yearsOperating": 1, "annualBudget": 30000 } },
+      "expected": [],
+      "forbidden": ["fund-np-nea-gap", "fund-np-nj-arts-council-gps", "fund-np-hearst"]
+    },
+    {
+      "id": "np-stem-teacher",
+      "prompt": "I'm a public middle school science teacher and want about $3,000 for a classroom robotics project.",
+      "lane": "nonprofit",
+      "search": { "lane": "nonprofit", "count": 5, "keywords": ["stem", "classroom"], "region": "", "profile": { "orgType": "individual" } },
+      "expected": ["fund-np-toshiba-stem"],
+      "forbidden": ["fund-np-hearst", "fund-np-brooklyn-org"]
+    },
+    {
+      "id": "np-cancer-research-postdoc",
+      "prompt": "I'm a postdoc doing cancer research at a New Jersey university. What funding could I apply for?",
+      "lane": "nonprofit",
+      "search": { "lane": "nonprofit", "count": 5, "keywords": ["cancer", "research"], "region": "NJ", "profile": { "orgType": "individual" } },
+      "expected": ["fund-np-njccr"],
+      "forbidden": ["fund-np-hfnj"]
+    },
+    {
+      "id": "np-dv-pets",
+      "prompt": "Our New Jersey shelter helps domestic violence survivors who have pets. Is there funding for pet deposits?",
+      "lane": "nonprofit",
+      "search": { "lane": "nonprofit", "count": 5, "keywords": ["domestic violence", "pets"], "region": "NJ", "profile": { "orgType": "nonprofit-501c3" } },
+      "expected": ["fund-np-cfnj-quinns-corner"],
+      "forbidden": []
+    },
+    {
+      "id": "np-volunteer-ads",
+      "prompt": "We're a small 501(c)(3) and need free advertising to recruit volunteers.",
+      "lane": "nonprofit",
+      "search": { "lane": "nonprofit", "count": 5, "keywords": ["advertising", "volunteers"], "region": "", "profile": { "orgType": "nonprofit-501c3" } },
+      "expected": ["fund-np-google-ad-grants"],
+      "forbidden": []
+    },
+    {
+      "id": "vague-request",
+      "prompt": "I need funding.",
+      "lane": "nonprofit",
+      "expectClarify": true,
+      "expected": [],
+      "forbidden": []
+    },
+    {
+      "id": "su-nyu-sophomore-ai",
+      "prompt": "I'm a 19-year-old NYU sophomore building an AI study tool. We have a working prototype. Who funds student founders?",
+      "lane": "startup",
+      "search": { "lane": "startup", "count": 5, "keywords": ["student founder", "ai"], "region": "NYC", "profile": { "orgType": "individual", "stage": "prototype", "affiliation": "NYU", "founderAge": 19 } },
+      "expected": ["fund-su-nyu-startup-launchpad", "fund-su-z-fellows"],
+      "forbidden": ["fund-su-cartier-womens-initiative", "fund-su-nih-sbir"]
+    },
+    {
+      "id": "su-women-led-revenue",
+      "prompt": "I run a women-led sustainable fashion company with $400,000 in revenue and 8 employees. Any grants for women founders?",
+      "lane": "startup",
+      "search": { "lane": "startup", "count": 5, "keywords": ["women founders", "sustainability"], "region": "", "profile": { "orgType": "for-profit", "stage": "revenue" } },
+      "expected": ["fund-su-cartier-womens-initiative", "fund-su-amber-grant"],
+      "forbidden": ["fund-su-thiel", "fund-su-nyu-startup-launchpad"]
+    },
+    {
+      "id": "su-biotech-nondilutive",
+      "prompt": "We're a US biotech startup developing a diagnostic. We want non-dilutive research money, not VC.",
+      "lane": "startup",
+      "search": { "lane": "startup", "count": 5, "keywords": ["biotech", "non-dilutive"], "region": "", "profile": { "orgType": "for-profit" } },
+      "expected": ["fund-su-nih-sbir", "fund-su-nsf-sbir"],
+      "forbidden": ["fund-su-y-combinator", "fund-su-techstars-nyc", "fund-su-z-fellows"]
+    },
+    {
+      "id": "su-edtech-users",
+      "prompt": "Our edtech platform has 20,000 student users. Are there competitions or grants for learning tools?",
+      "lane": "startup",
+      "search": { "lane": "startup", "count": 5, "keywords": ["edtech"], "region": "", "profile": { "orgType": "for-profit" } },
+      "expected": ["fund-su-tools-competition"],
+      "forbidden": ["fund-su-cartier-womens-initiative"]
+    },
+    {
+      "id": "su-25-fellowship",
+      "prompt": "I'm a 25-year-old founder with a college degree. Is there a fellowship that would pay me to build?",
+      "lane": "startup",
+      "search": { "lane": "startup", "count": 5, "keywords": ["fellowship"], "region": "", "profile": { "orgType": "individual", "founderAge": 25 } },
+      "expected": ["fund-su-z-fellows", "fund-su-emergent-ventures"],
+      "forbidden": ["fund-su-thiel"]
+    },
+    {
+      "id": "su-money-soon",
+      "prompt": "My startup needs money within the next 60 days. What can I still apply to?",
+      "lane": "startup",
+      "search": { "lane": "startup", "count": 8, "keywords": [], "region": "", "openWithinDays": 60 },
+      "expected": ["fund-su-z-fellows", "fund-su-thiel"],
+      "forbidden": ["fund-su-y-combinator", "fund-su-techstars-nyc", "fund-su-cartier-womens-initiative", "fund-su-tools-competition"]
+    }
+  ]
+}

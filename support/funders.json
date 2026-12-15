@@ -1,0 +1,1293 @@
+{
+  "_readme": "Curated funders, each checked on the funder's own page (or the cited document) on the retrievedAt date. Deadlines are stored as dates plus a cycle so the app can compute whether they are upcoming or passed. Re-check a record's source before relying on it and update retrievedAt when you do. Run npm run check:funders to list stale records.",
+  "funders": [
+    {
+      "id": "fund-np-walmart-spark-good",
+      "kind": "funder",
+      "upstreamId": "walmart-spark-good-local-grants",
+      "title": "Walmart Foundation: Spark Good Local Grants",
+      "canonicalUrl": "https://walmart.org/how-we-give/program-guidelines/spark-good-local-grants-guidelines",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "community",
+        "food-security",
+        "hunger",
+        "youth",
+        "education",
+        "health",
+        "environment",
+        "disaster",
+        "events",
+        "local",
+        "broad-mission"
+      ],
+      "regions": [
+        "US",
+        "NJ",
+        "NY"
+      ],
+      "awardRange": "$250 to $5,000",
+      "deadline": "Three cycles a year (FY27: Feb 1 to Apr 15, May 1 to Jul 15, Aug 1 to Dec 31; the page also says the last day is Nov 30, so confirm)",
+      "effort": "low",
+      "eligibility": "501(c)(3) public charities, schools, government entities, and faith-based groups with community-wide projects. Needs a Spark Good account on Walmart.com verified by Deed, and must serve the same area as the store applied to. One grant per store per fiscal year.",
+      "summary": "Small grants decided by local Walmart and Sam's Club store managers. Good first grant for a small or new nonprofit: short online application, quick decisions, many stores to apply to.",
+      "amountMin": 250,
+      "amountMax": 5000,
+      "cycle": "multiple",
+      "deadlines": [
+        "2026-04-15",
+        "2026-07-15",
+        "2026-11-30"
+      ],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "nonprofit-501c3",
+          "school",
+          "government",
+          "faith-based"
+        ]
+      }
+    },
+    {
+      "id": "fund-np-dollar-general-literacy",
+      "kind": "funder",
+      "upstreamId": "dollar-general-literacy-foundation",
+      "title": "Dollar General Literacy Foundation: Youth Literacy and Summer Reading Grants",
+      "canonicalUrl": "https://dgliteracy.org/grant-programs/",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "literacy",
+        "reading",
+        "tutoring",
+        "after-school",
+        "education",
+        "youth",
+        "summer",
+        "schools",
+        "libraries"
+      ],
+      "regions": [
+        "US",
+        "NJ",
+        "NY"
+      ],
+      "awardRange": "Not stated on the program page",
+      "deadline": "Summer Reading opens January 2027; Youth Literacy opens spring 2027",
+      "effort": "low",
+      "eligibility": "Schools, public libraries and nonprofits helping K-12 students who read below grade level or struggle with reading (Summer Reading: Pre-K to 12th grade, including readers with learning disabilities).",
+      "summary": "National literacy funder with two annual grant programs that fit tutoring and after-school reading programs.",
+      "amountMin": null,
+      "amountMax": null,
+      "cycle": "annual",
+      "deadlines": [],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "nonprofit-501c3",
+          "school",
+          "library"
+        ]
+      }
+    },
+    {
+      "id": "fund-np-pacf-community",
+      "kind": "funder",
+      "upstreamId": "princeton-area-community-foundation",
+      "title": "Princeton Area Community Foundation: Community Impact and Summer Initiatives Grants",
+      "canonicalUrl": "https://pacf.org/our-impact/community-impact/",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "youth",
+        "education",
+        "summer",
+        "after-school",
+        "food-security",
+        "homelessness",
+        "mental-health",
+        "workforce",
+        "poverty",
+        "families",
+        "broad-mission"
+      ],
+      "regions": [
+        "NJ"
+      ],
+      "awardRange": "Not stated; Community Impact grants are unrestricted",
+      "deadline": "Summer Initiatives (2027): requests due Jan 13, 2027, noon. Community Impact (2026 cycle): was due Jun 17, 2026; one cycle a year",
+      "effort": "medium",
+      "eligibility": "Nonprofits working in the foundation's central New Jersey footprint (see its footprint document) that serve children, families and communities most affected by poverty. 2025 multi-year grantees could not apply in 2026.",
+      "summary": "Central NJ community foundation. 2026 priorities: education and workforce, critical needs (food, homelessness, mental health), and community building. Its Summer Initiatives round suits youth summer programs.",
+      "amountMin": null,
+      "amountMax": null,
+      "cycle": "multiple",
+      "deadlines": [
+        "2026-06-17",
+        "2027-01-13"
+      ],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "nonprofit-501c3"
+        ]
+      }
+    },
+    {
+      "id": "fund-np-pseg-neighborhood-partners",
+      "kind": "funder",
+      "upstreamId": "pseg-neighborhood-partners",
+      "title": "PSEG Foundation: Neighborhood Partners Program",
+      "canonicalUrl": "https://corporate.pseg.com/corporatecitizenship/nonprofit-grants/neighborhoodpartnersprogram",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "stem",
+        "education",
+        "environment",
+        "food-security",
+        "workforce",
+        "community",
+        "disaster",
+        "economic-mobility"
+      ],
+      "regions": [
+        "NJ",
+        "NY"
+      ],
+      "awardRange": "Not stated on the program page",
+      "deadline": "Annual. 2026 window was Jun 1 to Jun 30 (closed); decisions mid-September to November",
+      "effort": "medium",
+      "eligibility": "501(c)(3)s in good standing whose organization and program are in PSEG's service territory (New Jersey and Long Island) or Salem County. Program support; one grant per year.",
+      "summary": "Corporate foundation of New Jersey's largest utility. Funds environmental sustainability, community well-being, and economic empowerment, including STEM education and food insecurity.",
+      "amountMin": null,
+      "amountMax": null,
+      "cycle": "annual",
+      "deadlines": [
+        "2026-06-30"
+      ],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "nonprofit-501c3"
+        ]
+      }
+    },
+    {
+      "id": "fund-np-nj-arts-council-gps",
+      "kind": "funder",
+      "upstreamId": "njsca-general-program-support",
+      "title": "New Jersey State Council on the Arts: General Program Support",
+      "canonicalUrl": "https://nj.gov/state/njsca/assets/pdf/fy28-general-program-support-guidelines-english.pdf",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "arts",
+        "culture",
+        "community",
+        "youth",
+        "multi-year"
+      ],
+      "regions": [
+        "NJ"
+      ],
+      "awardRange": "Not stated; 3:1 match required. Three-year grant (Jul 2027 to Jun 2030)",
+      "deadline": "FY28 applications due Nov 19, 2026, noon ET; next round is three years later",
+      "effort": "high",
+      "eligibility": "NJ-incorporated 501(c)(3)s (including non-arts organizations) with an arts program budget of at least $100,000, two years of programming, full-time staffing and a strategic plan. Smaller groups can apply to their County Arts Agency for Local Arts Program funding.",
+      "summary": "State arts agency funding for arts programs run by non-arts or multi-mission organizations. Large commitment; smaller groups should start with county arts funding.",
+      "amountMin": null,
+      "amountMax": null,
+      "cycle": "unknown",
+      "deadlines": [
+        "2026-11-19"
+      ],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "nonprofit-501c3"
+        ],
+        "minYearsOperating": 2,
+        "minAnnualBudget": 100000
+      }
+    },
+    {
+      "id": "fund-np-nea-gap",
+      "kind": "funder",
+      "upstreamId": "nea-grants-for-arts-projects",
+      "title": "National Endowment for the Arts: Grants for Arts Projects",
+      "canonicalUrl": "https://www.arts.gov/grants-organizations/gap",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "arts",
+        "culture",
+        "arts-education",
+        "community",
+        "federal"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "$10,000 to $100,000 (Challenge America: $10,000). 1:1 cost share required",
+      "deadline": "Two cycles a year (Feb and Jul in 2026). New guidelines expected by late December 2026",
+      "effort": "high",
+      "eligibility": "501(c)(3) nonprofits, local or state government units, or tribes with at least 5 years of arts programming and at least $20,000 in operating expenses last fiscal year. Generally one application per year.",
+      "summary": "The main federal project grant for the arts. Competitive and paperwork-heavy (Grants.gov plus NEA portal), but well known and renewable.",
+      "amountMin": 10000,
+      "amountMax": 100000,
+      "cycle": "multiple",
+      "deadlines": [],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "nonprofit-501c3",
+          "government"
+        ],
+        "minYearsOperating": 5,
+        "minAnnualBudget": 20000
+      }
+    },
+    {
+      "id": "fund-np-ny-community-trust",
+      "kind": "funder",
+      "upstreamId": "new-york-community-trust",
+      "title": "The New York Community Trust: Competitive Grants",
+      "canonicalUrl": "https://thenytrust.org/nonprofits/what-we-fund-apply-for-grant/",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "education",
+        "youth",
+        "youth-development",
+        "health",
+        "mental-health",
+        "arts",
+        "human-services",
+        "workforce",
+        "environment",
+        "community",
+        "broad-mission"
+      ],
+      "regions": [
+        "NY"
+      ],
+      "awardRange": "Long Island grants generally $15,000 to $25,000; NYC and Westchester ranges not stated",
+      "deadline": "No deadlines listed; check the Grantseeker Process Overview and portal",
+      "effort": "high",
+      "eligibility": "Nonprofit work in New York City, Long Island or Westchester. Does not fund general operating support, capital or building campaigns, endowments, equipment, individuals or religious purposes.",
+      "summary": "One of the largest community foundations in the US, with 17 NYC focus areas including education and youth development. Program directors hold information sessions for prospective grantees.",
+      "amountMin": null,
+      "amountMax": null,
+      "cycle": "unknown",
+      "deadlines": [],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "nonprofit-501c3"
+        ]
+      }
+    },
+    {
+      "id": "fund-np-rwjf",
+      "kind": "funder",
+      "upstreamId": "robert-wood-johnson-foundation",
+      "title": "Robert Wood Johnson Foundation: Calls for Proposals",
+      "canonicalUrl": "https://www.rwjf.org/en/grants/active-funding-opportunities.html",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "health",
+        "health-equity",
+        "children",
+        "families",
+        "community",
+        "research",
+        "wellbeing"
+      ],
+      "regions": [
+        "US",
+        "NJ"
+      ],
+      "awardRange": "Set per call for proposals",
+      "deadline": "No call open on Nov 19, 2026. Next call (community and government systems for wellbeing) launches Jan 8, 2027",
+      "effort": "high",
+      "eligibility": "Set by each call for proposals. Funds through competitive calls, open calls for ideas and direct solicitation, not open-door proposals.",
+      "summary": "Largest US health philanthropy, based in Princeton, NJ. Focus areas: health systems, healthy children and families, healthy communities, and leadership. Sign up for funding alerts and watch for calls.",
+      "amountMin": null,
+      "amountMax": null,
+      "cycle": "by-invitation",
+      "deadlines": [],
+      "dilutive": null,
+      "requirements": {}
+    },
+    {
+      "id": "fund-su-nyu-startup-launchpad",
+      "kind": "funder",
+      "upstreamId": "nyu-startup-sprint-summer-launchpad",
+      "title": "NYU Leslie Entrepreneurial Institute: Startup Sprint and Summer Launchpad",
+      "canonicalUrl": "https://entrepreneur.nyu.edu/?p=6025312",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "startup",
+      "focus": [
+        "student-founder",
+        "accelerator",
+        "non-dilutive",
+        "early-stage",
+        "university",
+        "ai",
+        "prototype"
+      ],
+      "regions": [
+        "NY"
+      ],
+      "awardRange": "$1,500 (Sprint) and $15,000 non-dilutive, zero-equity (Launchpad), plus cloud credits",
+      "deadline": "Annual. 2026 applications were due Mar 25; Sprint in May, Launchpad June to August",
+      "effort": "low",
+      "eligibility": "NYU student and faculty founders. Best fit: a scalable venture with a prototype or early revenue, after NYU Startup Bootcamp or similar customer discovery.",
+      "summary": "NYU's in-house summer accelerator. Non-dilutive money and mentorship in NYC; a natural first step for NYU student founders.",
+      "amountMin": 1500,
+      "amountMax": 15000,
+      "cycle": "annual",
+      "deadlines": [
+        "2026-03-25"
+      ],
+      "dilutive": false,
+      "requirements": {
+        "affiliation": "NYU",
+        "stages": [
+          "prototype",
+          "revenue"
+        ]
+      }
+    },
+    {
+      "id": "fund-su-nyu-tech-venture",
+      "kind": "funder",
+      "upstreamId": "nyu-tech-venture-program",
+      "title": "NYU Tech Venture Program (with NSF I-Corps)",
+      "canonicalUrl": "https://entrepreneur.nyu.edu/?p=6025312",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "startup",
+      "focus": [
+        "deep-tech",
+        "research",
+        "university",
+        "non-dilutive",
+        "commercialization",
+        "i-corps"
+      ],
+      "regions": [
+        "NY"
+      ],
+      "awardRange": "Up to $102,000 in grants across three stages (NSF I-Corps stage $50,000; Tech Venture Accelerator $50,000)",
+      "deadline": "Not listed on the source page; check with the Leslie Entrepreneurial Institute",
+      "effort": "medium",
+      "eligibility": "NYU faculty, postdocs, PhD candidates and researchers commercializing deep-tech research.",
+      "summary": "Grant funding for turning NYU research into a company. Not aimed at undergraduate founders.",
+      "amountMin": null,
+      "amountMax": 102000,
+      "cycle": "unknown",
+      "deadlines": [],
+      "dilutive": false,
+      "requirements": {
+        "affiliation": "NYU"
+      }
+    },
+    {
+      "id": "fund-su-nsf-sbir",
+      "kind": "funder",
+      "upstreamId": "nsf-sbir-sttr-phase-1",
+      "title": "NSF America's Seed Fund: SBIR/STTR Phase I",
+      "canonicalUrl": "https://www.nsf.gov/funding/opportunities/small-business-innovation-research-small-business-technology/nsf26-510",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "startup",
+      "focus": [
+        "non-dilutive",
+        "research",
+        "deep-tech",
+        "ai",
+        "healthtech",
+        "edtech",
+        "climate",
+        "hardware",
+        "federal"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "Up to $305,000 (Phase I); up to $2 million per company across phases",
+      "deadline": "Mar 4, Jul 7 and Nov 3, 2027 (5 pm local time); then first Thursday in March and first Wednesdays in July and November",
+      "effort": "high",
+      "eligibility": "US small businesses doing technical R&D (see solicitation NSF 26-510 for size and ownership rules). One proposal per organization and per PI.",
+      "summary": "Equity-free federal R&D grant for technology startups. Long application, but no dilution and strong signal to investors.",
+      "amountMin": null,
+      "amountMax": 305000,
+      "cycle": "multiple",
+      "deadlines": [
+        "2027-03-04",
+        "2027-07-07",
+        "2027-11-03"
+      ],
+      "dilutive": false,
+      "requirements": {
+        "orgTypes": [
+          "for-profit"
+        ]
+      }
+    },
+    {
+      "id": "fund-su-activate",
+      "kind": "funder",
+      "upstreamId": "activate-fellowship",
+      "title": "Activate Fellowship",
+      "canonicalUrl": "https://activate.org/start",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "startup",
+      "focus": [
+        "deep-tech",
+        "climate",
+        "hardware",
+        "research",
+        "scientist-founder",
+        "fellowship",
+        "non-dilutive"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "About $300,000 over two years: $100,000 a year living stipend plus $100,000 R&D funds, and access to at least $75,000 in flexible capital",
+      "deadline": "Annual cohort; next deadline not listed on the page",
+      "effort": "high",
+      "eligibility": "Early-stage scientists and engineers commercializing their own research.",
+      "summary": "Two-year fellowship that pays science founders to build hard-tech companies, with lab access and a network of mentors.",
+      "amountMin": null,
+      "amountMax": 300000,
+      "cycle": "annual",
+      "deadlines": [],
+      "dilutive": false,
+      "requirements": {
+        "orgTypes": [
+          "for-profit",
+          "individual"
+        ],
+        "stages": [
+          "idea",
+          "prototype"
+        ]
+      }
+    },
+    {
+      "id": "fund-su-techstars-nyc",
+      "kind": "funder",
+      "upstreamId": "techstars-nyc",
+      "title": "Techstars NYC Accelerator",
+      "canonicalUrl": "https://techstars.com/accelerators/new-york",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "startup",
+      "focus": [
+        "accelerator",
+        "pre-seed",
+        "early-stage",
+        "venture",
+        "b2b",
+        "ai",
+        "broad-mission"
+      ],
+      "regions": [
+        "NY",
+        "US"
+      ],
+      "awardRange": "$220,000 ($200,000 uncapped MFN SAFE plus $20,000 for 5% common stock)",
+      "deadline": "Spring 2027 cohort closed Nov 18, 2026; program Mar 8 to Jun 3, 2027. Usually two NYC cohorts a year",
+      "effort": "medium",
+      "eligibility": "Founders anywhere targeting a large market; full-time commitment once accepted.",
+      "summary": "Three-month hybrid accelerator based in New York. Dilutive: Techstars takes 5% plus the SAFE.",
+      "amountMin": 220000,
+      "amountMax": 220000,
+      "cycle": "multiple",
+      "deadlines": [
+        "2026-11-18"
+      ],
+      "dilutive": true,
+      "requirements": {
+        "orgTypes": [
+          "for-profit"
+        ]
+      }
+    },
+    {
+      "id": "fund-su-y-combinator",
+      "kind": "funder",
+      "upstreamId": "y-combinator",
+      "title": "Y Combinator",
+      "canonicalUrl": "https://ycombinator.com/deal",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "startup",
+      "focus": [
+        "accelerator",
+        "pre-seed",
+        "seed",
+        "venture",
+        "ai",
+        "student-founder",
+        "early-stage",
+        "broad-mission"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "$500,000 ($125,000 for 7% via post-money SAFE plus $375,000 uncapped MFN SAFE)",
+      "deadline": "Four batches a year. Winter 2027 on-time deadline was Nov 2, 2026; late applications still accepted. Later batches via early decision",
+      "effort": "medium",
+      "eligibility": "Company must be incorporated (or restructured) in the US, Canada, Cayman Islands or Singapore. No fees.",
+      "summary": "The best-known startup accelerator, in San Francisco. Short online application; dilutive.",
+      "amountMin": 500000,
+      "amountMax": 500000,
+      "cycle": "multiple",
+      "deadlines": [
+        "2026-11-02"
+      ],
+      "dilutive": true,
+      "requirements": {
+        "orgTypes": [
+          "for-profit",
+          "individual"
+        ]
+      }
+    },
+    {
+      "id": "fund-su-tools-competition",
+      "kind": "funder",
+      "upstreamId": "tools-competition",
+      "title": "Tools Competition (The Learning Agency)",
+      "canonicalUrl": "https://www.edtechinnovationhub.com/news/2027-tools-competition-opens-with-45m-for-evidence-based-edtech-and-ai",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "startup",
+      "focus": [
+        "edtech",
+        "education",
+        "ai",
+        "learning",
+        "non-dilutive",
+        "competition",
+        "datasets"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "$50,000 (Catalyst), $150,000 (Growth) or $300,000 (Transform) prizes",
+      "deadline": "2027 cycle: abstracts closed Oct 13, 2026; winners June 2027. Runs annually, opening in early fall",
+      "effort": "medium",
+      "eligibility": "Builders of education tools, data and AI for K-12, postsecondary or workforce learning, from early ideas to platforms with 10,000+ users. Checked via a news report of the launch; the organizer's site could not be reached.",
+      "summary": "Annual edtech prize competition with non-dilutive awards sized to product maturity. Short abstract first, full proposal only if invited.",
+      "amountMin": 50000,
+      "amountMax": 300000,
+      "cycle": "annual",
+      "deadlines": [
+        "2026-10-13"
+      ],
+      "dilutive": false,
+      "requirements": {}
+    },
+    {
+      "id": "fund-np-pinkerton",
+      "kind": "funder",
+      "upstreamId": "pinkerton-foundation",
+      "title": "The Pinkerton Foundation",
+      "canonicalUrl": "https://www.thepinkertonfoundation.org/grant-guidelines",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "youth",
+        "after-school",
+        "summer",
+        "education",
+        "stem",
+        "career-readiness",
+        "youth-justice",
+        "families"
+      ],
+      "regions": [
+        "NY"
+      ],
+      "awardRange": "Not published; most grants are one year, some two to three years",
+      "deadline": "Letters of inquiry any time; board decides in May and December",
+      "effort": "medium",
+      "eligibility": "Established 501(c)(3) public charities serving disadvantaged young people in New York City. No individuals, emergency aid, medical research, direct health care, religious education or fundraising events.",
+      "summary": "NYC youth funder for after-school and summer learning, career readiness, education, youth and family justice, and STEM. Start with a letter of inquiry through its grant portal.",
+      "amountMin": null,
+      "amountMax": null,
+      "cycle": "rolling",
+      "deadlines": [],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "nonprofit-501c3"
+        ]
+      }
+    },
+    {
+      "id": "fund-np-brooklyn-org",
+      "kind": "funder",
+      "upstreamId": "brooklyn-org-general-funding",
+      "title": "Brooklyn Org: General BKO Funding",
+      "canonicalUrl": "https://brooklyn.org/bko-funding/",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "community",
+        "youth",
+        "human-services",
+        "benefits-access",
+        "advocacy",
+        "immigrants",
+        "brooklyn",
+        "multi-year",
+        "broad-mission"
+      ],
+      "regions": [
+        "NY"
+      ],
+      "awardRange": "Up to $45,000 a year for up to three years (no more than 20% of your budget)",
+      "deadline": "Rolling; submit Oct 1 to Apr 15 for December funding, Apr 16 to Sep 30 for May funding",
+      "effort": "medium",
+      "eligibility": "501(c)(3)s or fiscally sponsored groups with a regular physical presence in Brooklyn and an annual budget of at least $100,000. Schools, PTAs, individuals and capital campaigns are not funded directly.",
+      "summary": "Brooklyn's community foundation. Multi-year support for direct services, benefits access and community-led advocacy. Watch the free application clinic first; it is required.",
+      "amountMin": null,
+      "amountMax": 45000,
+      "cycle": "rolling",
+      "deadlines": [],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "nonprofit-501c3",
+          "fiscally-sponsored"
+        ],
+        "minAnnualBudget": 100000
+      }
+    },
+    {
+      "id": "fund-np-hfnj",
+      "kind": "funder",
+      "upstreamId": "healthcare-foundation-of-new-jersey",
+      "title": "The Healthcare Foundation of New Jersey",
+      "canonicalUrl": "https://hfnj.org/applications-deadlines/",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "health",
+        "behavioral-health",
+        "mental-health",
+        "health-education",
+        "clinical-care",
+        "prevention",
+        "newark"
+      ],
+      "regions": [
+        "NJ"
+      ],
+      "awardRange": "Not published for standard grants; special one-time grants under $35,000",
+      "deadline": "Quarterly: Nov 19, 2026; Feb 10, May 19 and Aug 12, 2027 (5 pm ET). Special one-time requests rolling",
+      "effort": "high",
+      "eligibility": "501(c)(3)s serving Newark and greater Newark, Jewish organizations in the Greater MetroWest area, and some groups serving vulnerable people in Essex, Morris and Union counties. Health-related projects only; no general operating support.",
+      "summary": "Health equity funder for Newark-area clinical care, behavioral health, prevention and health literacy. Start with the Initial Request for Funding form.",
+      "amountMin": null,
+      "amountMax": null,
+      "cycle": "multiple",
+      "deadlines": [
+        "2026-11-19",
+        "2027-02-10",
+        "2027-05-19",
+        "2027-08-12"
+      ],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "nonprofit-501c3"
+        ]
+      }
+    },
+    {
+      "id": "fund-np-hearst",
+      "kind": "funder",
+      "upstreamId": "hearst-foundations",
+      "title": "Hearst Foundations",
+      "canonicalUrl": "https://www.hearstfdn.org/faq",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "education",
+        "health",
+        "culture",
+        "arts",
+        "social-services",
+        "national"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "Average first grant $50,000; $100,000 and above preferred",
+      "deadline": "Rolling; no deadlines. Staff review takes 4 to 6 weeks",
+      "effort": "high",
+      "eligibility": "501(c)(3)s based in the US with at least $2 million in audited expenses and leadership in place at least a year. Not for local chapters of national groups.",
+      "summary": "National funder for established organizations in education, health, culture and social services. Only realistic for larger nonprofits.",
+      "amountMin": null,
+      "amountMax": null,
+      "cycle": "rolling",
+      "deadlines": [],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "nonprofit-501c3"
+        ],
+        "minAnnualBudget": 2000000
+      }
+    },
+    {
+      "id": "fund-np-google-ad-grants",
+      "kind": "funder",
+      "upstreamId": "google-ad-grants",
+      "title": "Google Ad Grants",
+      "canonicalUrl": "https://www.google.com/nonprofits/offerings/google-ad-grants.html",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "in-kind",
+        "marketing",
+        "advertising",
+        "technology",
+        "fundraising",
+        "awareness",
+        "volunteers",
+        "broad-mission"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "$10,000 a month in in-kind Google search ads (not cash)",
+      "deadline": "Rolling: sign up for Google for Nonprofits any time",
+      "effort": "low",
+      "eligibility": "Organizations verified through Google for Nonprofits (check Google's eligibility page; some organization types are excluded).",
+      "summary": "Free search advertising for nonprofits to recruit volunteers, donors and participants. In-kind, not cash, but large and fast to get.",
+      "amountMin": null,
+      "amountMax": null,
+      "cycle": "rolling",
+      "deadlines": [],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "nonprofit-501c3"
+        ]
+      }
+    },
+    {
+      "id": "fund-np-toshiba-stem",
+      "kind": "funder",
+      "upstreamId": "toshiba-america-foundation",
+      "title": "Toshiba America Foundation: Classroom STEM Grants",
+      "canonicalUrl": "https://www.toshiba.com/taf",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "stem",
+        "science",
+        "math",
+        "teachers",
+        "classroom",
+        "schools",
+        "k-12"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "Up to $1,000 (K-5); up to $5,000 or more (6-12)",
+      "deadline": "K-5: Oct 1. Grades 6-12: up to $5,000 rolling; larger requests Jun 1 and Nov 1",
+      "effort": "low",
+      "eligibility": "K-12 STEM teachers applying for classroom projects.",
+      "summary": "Small grants that put hands-on STEM projects in classrooms. Quick applications; good for a school-partnered program.",
+      "amountMin": null,
+      "amountMax": 5000,
+      "cycle": "multiple",
+      "deadlines": [
+        "2026-10-01",
+        "2026-11-01",
+        "2027-06-01"
+      ],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "school",
+          "individual"
+        ]
+      }
+    },
+    {
+      "id": "fund-np-nea-foundation",
+      "kind": "funder",
+      "upstreamId": "nea-foundation-student-success",
+      "title": "NEA Foundation: Student Success Grants",
+      "canonicalUrl": "https://www.neafoundation.org/educator-grants-and-fellowships/student-success-grants/",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "teachers",
+        "educators",
+        "education",
+        "classroom",
+        "schools",
+        "students"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "Up to $5,000 for 12 months",
+      "deadline": "Application window Dec 1, 2026 to Feb 18, 2027 (register by Feb 16, noon ET)",
+      "effort": "low",
+      "eligibility": "Current NEA members working as public school or public higher-education educators, including education support professionals. Administrators are not eligible.",
+      "summary": "Grants for individual public-school educators to improve student learning. Apply as the educator, not the nonprofit.",
+      "amountMin": null,
+      "amountMax": 5000,
+      "cycle": "annual",
+      "deadlines": [
+        "2027-02-18"
+      ],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "individual"
+        ],
+        "affiliation": "NEA member"
+      }
+    },
+    {
+      "id": "fund-np-cfnj-field-trip",
+      "kind": "funder",
+      "upstreamId": "cfnj-field-trip-nj",
+      "title": "Community Foundation of New Jersey: Field Trip NJ Grants",
+      "canonicalUrl": "https://cfnj.org/find-grants/",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "education",
+        "youth",
+        "field-trips",
+        "arts",
+        "science",
+        "schools",
+        "newark",
+        "underserved"
+      ],
+      "regions": [
+        "NJ"
+      ],
+      "awardRange": "$700 per trip (transport) up to $1,500 per school, depending on the fund",
+      "deadline": "Rolling (General fund was accepting Fall 2026 trips only)",
+      "effort": "low",
+      "eligibility": "Schools and nonprofits taking students from underserved communities on educational trips; some funds are limited to Newark or Essex County.",
+      "summary": "Small, fast grants that pay for student field trips to cultural, science and nature sites in New Jersey.",
+      "amountMin": 700,
+      "amountMax": 1500,
+      "cycle": "rolling",
+      "deadlines": [],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "school",
+          "nonprofit-501c3"
+        ]
+      }
+    },
+    {
+      "id": "fund-np-cfnj-quinns-corner",
+      "kind": "funder",
+      "upstreamId": "cfnj-quinns-corner-fund",
+      "title": "Community Foundation of New Jersey: Quinn's Corner Fund",
+      "canonicalUrl": "https://cfnj.org/find-grants/",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "domestic-violence",
+        "family-services",
+        "survivors",
+        "housing",
+        "pets",
+        "safety"
+      ],
+      "regions": [
+        "NJ"
+      ],
+      "awardRange": "$5,000 one-time grants",
+      "deadline": "Rolling (request an access code from CFNJ)",
+      "effort": "low",
+      "eligibility": "New Jersey organizations helping domestic violence survivors who flee with pets (for example pet deposits or temporary boarding).",
+      "summary": "Niche fund for survivor-serving organizations in New Jersey.",
+      "amountMin": 5000,
+      "amountMax": 5000,
+      "cycle": "rolling",
+      "deadlines": [],
+      "dilutive": null,
+      "requirements": {}
+    },
+    {
+      "id": "fund-np-nca-subgrants",
+      "kind": "funder",
+      "upstreamId": "nca-national-subgrants-program",
+      "title": "National Children's Alliance: National Subgrants Program",
+      "canonicalUrl": "https://www.nationalchildrensalliance.org/wp-content/uploads/2026/07/NCA-RFP-NSP-1.pdf",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "child-advocacy",
+        "child-abuse",
+        "children",
+        "family-services",
+        "rural",
+        "federal"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "Up to $50,000 (standards, core services, expanding access); up to $75,000 (rural)",
+      "deadline": "2027 awards: applications closed Aug 7, 2026. Annual RFP, usually in summer",
+      "effort": "high",
+      "eligibility": "NCA member Children's Advocacy Centers (accredited, associate/developing, affiliate or satellite) that are public or nonprofit entities with an active SAM registration.",
+      "summary": "Federal pass-through funding for Children's Advocacy Centers to meet national standards, provide core services and expand access.",
+      "amountMin": null,
+      "amountMax": 75000,
+      "cycle": "annual",
+      "deadlines": [
+        "2026-08-07"
+      ],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "nonprofit-501c3",
+          "government"
+        ],
+        "affiliation": "NCA member"
+      }
+    },
+    {
+      "id": "fund-np-njccr",
+      "kind": "funder",
+      "upstreamId": "nj-commission-on-cancer-research",
+      "title": "New Jersey Commission on Cancer Research: Research Grants and Fellowships",
+      "canonicalUrl": "https://www.nj.gov/health/ces/documents/njccr/njccr-rfa-2027.pdf",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "nonprofit",
+      "focus": [
+        "cancer",
+        "research",
+        "health-disparities",
+        "survivorship",
+        "ai",
+        "fellowship",
+        "universities"
+      ],
+      "regions": [
+        "NJ"
+      ],
+      "awardRange": "Up to $100,000 (pilot, predoctoral) or $200,000 (postdoctoral, bridge) over two years",
+      "deadline": "RFA 2027 cycle: letter of intent Dec 19, 2025; application Mar 4, 2026 (closed). Annual RFA each November",
+      "effort": "high",
+      "eligibility": "Researchers affiliated with a New Jersey qualifying research institution. Applicants must attend the NJCCR symposium.",
+      "summary": "State cancer research funding for New Jersey researchers and trainees. Funds research, not patient-support programs.",
+      "amountMin": null,
+      "amountMax": 200000,
+      "cycle": "annual",
+      "deadlines": [
+        "2026-03-04"
+      ],
+      "dilutive": null,
+      "requirements": {
+        "orgTypes": [
+          "individual",
+          "school"
+        ]
+      }
+    },
+    {
+      "id": "fund-su-thiel",
+      "kind": "funder",
+      "upstreamId": "thiel-fellowship",
+      "title": "Thiel Fellowship",
+      "canonicalUrl": "https://thielfellowship.org/faq",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "startup",
+      "focus": [
+        "student-founder",
+        "fellowship",
+        "non-dilutive",
+        "young-founders",
+        "early-stage"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "$250,000 over two years; no equity taken",
+      "deadline": "Rolling; applications accepted year-round",
+      "effort": "medium",
+      "eligibility": "Age 22 or younger without a university degree. Fellows must leave school to accept.",
+      "summary": "A grant for very young founders who leave school to build. Non-dilutive but requires dropping out.",
+      "amountMin": 250000,
+      "amountMax": 250000,
+      "cycle": "rolling",
+      "deadlines": [],
+      "dilutive": false,
+      "requirements": {
+        "maxFounderAge": 22
+      }
+    },
+    {
+      "id": "fund-su-z-fellows",
+      "kind": "funder",
+      "upstreamId": "z-fellows",
+      "title": "Z Fellows",
+      "canonicalUrl": "https://www.zfellows.com/",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "startup",
+      "focus": [
+        "student-founder",
+        "early-stage",
+        "technical",
+        "fellowship",
+        "pre-seed",
+        "ai",
+        "broad-mission"
+      ],
+      "regions": [
+        "US",
+        "NY"
+      ],
+      "awardRange": "$10,000 optional investment at a $1B valuation cap (or join without money)",
+      "deadline": "Rolling; several cohorts a year",
+      "effort": "low",
+      "eligibility": "Anyone building a technical project or startup, solo or with co-founders. No age limit; no need to quit.",
+      "summary": "One-week mostly virtual program with a final day in New York or San Francisco. Light commitment, strong founder network.",
+      "amountMin": 10000,
+      "amountMax": 10000,
+      "cycle": "rolling",
+      "deadlines": [],
+      "dilutive": true,
+      "requirements": {}
+    },
+    {
+      "id": "fund-su-amber-grant",
+      "kind": "funder",
+      "upstreamId": "womensnet-amber-grant",
+      "title": "WomensNet Amber Grant",
+      "canonicalUrl": "https://ambergrantsforwomen.com/%20get-an-amber-grant/",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "startup",
+      "focus": [
+        "women",
+        "women-founders",
+        "small-business",
+        "grant",
+        "non-dilutive"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "$15,000 monthly grants (three a month) and $75,000 year-end grants, per the page body; the page metadata says $2,000, so confirm",
+      "deadline": "Monthly; winners announced by the 21st of the following month",
+      "effort": "low",
+      "eligibility": "Women-owned businesses. Formal eligibility is not listed on the page; check the application.",
+      "summary": "Recurring monthly grants for women entrepreneurs with a short application.",
+      "amountMin": null,
+      "amountMax": 75000,
+      "cycle": "multiple",
+      "deadlines": [],
+      "dilutive": false,
+      "requirements": {
+        "orgTypes": [
+          "for-profit",
+          "individual"
+        ]
+      }
+    },
+    {
+      "id": "fund-su-cartier-womens-initiative",
+      "kind": "funder",
+      "upstreamId": "cartier-womens-initiative",
+      "title": "Cartier Women's Initiative: Regional Awards",
+      "canonicalUrl": "https://www.cartierwomensinitiative.com/regional-awards",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "startup",
+      "focus": [
+        "women",
+        "women-founders",
+        "impact",
+        "sustainability",
+        "for-profit",
+        "fellowship"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "$100,000, $60,000 or $30,000 grants (1st to 3rd per region)",
+      "deadline": "2027 edition closed Jun 16, 2026; annual",
+      "effort": "high",
+      "eligibility": "Women-led, majority founder-owned for-profit impact businesses with $50,000 to $5 million revenue, 5 to 250 team members and at most $2 million in equity-type funding.",
+      "summary": "International fellowship and grant for women impact entrepreneurs past the early-revenue stage.",
+      "amountMin": 30000,
+      "amountMax": 100000,
+      "cycle": "annual",
+      "deadlines": [
+        "2026-06-16"
+      ],
+      "dilutive": false,
+      "requirements": {
+        "orgTypes": [
+          "for-profit"
+        ],
+        "stages": [
+          "revenue",
+          "seed"
+        ]
+      }
+    },
+    {
+      "id": "fund-su-nih-sbir",
+      "kind": "funder",
+      "upstreamId": "nih-sbir-sttr",
+      "title": "NIH America's Seed Fund: SBIR/STTR",
+      "canonicalUrl": "https://seed.nih.gov/small-business-funding/small-business-program-basics/understanding-sbir-sttr",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "startup",
+      "focus": [
+        "healthtech",
+        "biotech",
+        "medtech",
+        "digital-health",
+        "research",
+        "non-dilutive",
+        "federal"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "Phase I budget $335,937; Phase II $2,239,578 (some institutes differ)",
+      "deadline": "Several receipt dates a year; check NIH's calendar",
+      "effort": "high",
+      "eligibility": "US small businesses doing health-related R&D (see NIH's eligibility criteria).",
+      "summary": "Equity-free federal R&D grants for health and life-science startups.",
+      "amountMin": null,
+      "amountMax": 335937,
+      "cycle": "multiple",
+      "deadlines": [],
+      "dilutive": false,
+      "requirements": {
+        "orgTypes": [
+          "for-profit"
+        ]
+      }
+    },
+    {
+      "id": "fund-su-nyu-innovation-venture-fund",
+      "kind": "funder",
+      "upstreamId": "nyu-innovation-venture-fund",
+      "title": "NYU Innovation Venture Fund",
+      "canonicalUrl": "https://entrepreneur.nyu.edu/resource/innovation-venture-fund/",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "startup",
+      "focus": [
+        "university",
+        "deep-tech",
+        "seed",
+        "venture",
+        "prototype",
+        "student-founder"
+      ],
+      "regions": [
+        "NY"
+      ],
+      "awardRange": "Investment size not published; 3 to 4 investments a year alongside other investors",
+      "deadline": "Rolling: submit a venture profile",
+      "effort": "medium",
+      "eligibility": "Startups founded by current NYU students, faculty or researchers, with technology developed at NYU that has reached proof of concept or prototype.",
+      "summary": "NYU's evergreen fund that co-invests in NYU-born technology startups.",
+      "amountMin": null,
+      "amountMax": null,
+      "cycle": "rolling",
+      "deadlines": [],
+      "dilutive": true,
+      "requirements": {
+        "affiliation": "NYU",
+        "stages": [
+          "prototype",
+          "revenue",
+          "seed"
+        ]
+      }
+    },
+    {
+      "id": "fund-su-emergent-ventures",
+      "kind": "funder",
+      "upstreamId": "emergent-ventures",
+      "title": "Emergent Ventures (Mercatus Center)",
+      "canonicalUrl": "https://www.mercatus.org/emergent-ventures",
+      "retrievedAt": "2026-11-19",
+      "evidenceLevel": "curated",
+      "lane": "startup",
+      "focus": [
+        "fellowship",
+        "grant",
+        "young-founders",
+        "ideas",
+        "science-policy",
+        "ai",
+        "broad-mission"
+      ],
+      "regions": [
+        "US"
+      ],
+      "awardRange": "Not published",
+      "deadline": "Not published",
+      "effort": "low",
+      "eligibility": "Applicants must be at least 13. The page does not say whether for-profit or nonprofit projects qualify.",
+      "summary": "Low-overhead grants and fellowships for ambitious, scalable ideas, with special tranches (AI, India, Africa and the Caribbean and others).",
+      "amountMin": null,
+      "amountMax": null,
+      "cycle": "unknown",
+      "deadlines": [],
+      "dilutive": false,
+      "requirements": {}
+    }
+  ]
+}

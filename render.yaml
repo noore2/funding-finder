@@ -1,0 +1,20 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Free demo by default. The scripted model runs over the real funder data,
+# so the site costs nothing to run and needs no API key.
+services:
+  - type: web
+    name: funding-finder
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run serve
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: PUBLIC_MODE
+        value: demo
+      # To switch on real AI answers later, set PUBLIC_MODE=live and add
+      # OPENROUTER_API_KEY and OPENROUTER_MODEL in the Render dashboard.
+      # DAILY_REQUEST_CAP (default 200) limits model requests per day.

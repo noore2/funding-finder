@@ -1,0 +1,23 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Builds the browser bundle, checks the runtime and validates the dataset.
+      - run: npm run build
+      # Unit, integration and retrieval-eval tests. No model or network calls.
+      - run: npm test
+      - run: npm run eval:retrieval
+      # Reports deadlines that passed and records due for a re-check.
+      - run: npm run check:funders
