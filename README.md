@@ -3,7 +3,7 @@
 An AI agent that matches a nonprofit or a startup to real funders, checks
 eligibility and deadlines, and cites a source for every claim.
 
-**Live demo:** link coming after the first Render deploy (free demo mode; see [Deploy](#deploy)).
+**Live demo:** [funding-finder-r2ql.onrender.com](https://funding-finder-r2ql.onrender.com) (free demo mode, no AI cost; the first visit after a quiet spell takes about a minute to wake up. See [Deploy](#deploy)).
 
 ![Funding Finder recommending three funders, each with a computed deadline badge and a source link](docs/screenshots/overview.png)
 
